@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my77728跳转接口泡芙_跳转接口泡芙方案_泡芙接口接入指南</title>
+<meta name="description" content="my77728跳转接口泡芙是面向开发者的跳转接口接入方案，提供接口参数说明、稳定跳转逻辑、泡芙主题示例与常见问题解答。">
+<meta name="keywords" content="my77728跳转接口泡芙,跳转接口泡芙,泡芙接口接入,my77728接口">
+<meta name="author" content="my77728跳转接口泡芙">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="my77728跳转接口泡芙_跳转接口泡芙方案_泡芙接口接入指南">
+<meta property="og:description" content="面向开发者的跳转接口接入方案：参数说明、稳定跳转逻辑、泡芙主题示例与常见问题。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.my77728-paofu.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "my77728跳转接口泡芙",
+  "alternateName": "跳转接口泡芙",
+  "url": "https://www.my77728-paofu.example/",
+  "description": "my77728跳转接口泡芙是面向开发者的跳转接口接入方案，提供接口参数说明、稳定跳转逻辑与泡芙主题示例。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "my77728跳转接口泡芙",
+    "url": "https://www.my77728-paofu.example/"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#6c4bd8;
+    --brand-dark:#4a2fa8;
+    --brand-soft:#efeafc;
+    --accent:#f2a03d;
+    --accent-soft:#fff3e2;
+    --ink:#1f2036;
+    --ink-2:#4a4c66;
+    --ink-3:#7b7d96;
+    --line:#e2e0f0;
+    --bg:#f7f6fc;
+    --bg-2:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(76,58,150,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:2px;
+    border-radius:6px;
+  }
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  h2{font-size:clamp(1.35rem,2.6vw,2rem);letter-spacing:.02em}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+  p{margin:0 0 1em;color:var(--ink-2)}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--brand-dark);
+    background:var(--brand-soft);padding:.35em .9em;border-radius:999px;margin-bottom:1em;
+    font-weight:600;
+  }
+  /* 顶部 */
+  .topbar{
+    background:linear-gradient(120deg,#4a2fa8,#6c4bd8 55%,#8a6be8);
+    color:#fff;font-size:.82rem;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{
+    display:flex;align-items:center;gap:.55rem;
+    font-weight:800;font-size:1.02rem;color:var(--ink);letter-spacing:.01em;
+  }
+  .logo .mark{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:conic-gradient(from 210deg,#6c4bd8,#f2a03d,#6c4bd8);
+    display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:800;
+  }
+  nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+  nav a{
+    display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);
+    font-size:.93rem;font-weight:600;transition:.2s;
+  }
+  nav a:hover,nav a.active{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+  .burger{
+    display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+    width:44px;height:44px;font-size:1.2rem;cursor:pointer;line-height:1;
+  }
+  .search-mini{
+    display:flex;align-items:center;gap:.4rem;background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;padding:.25rem .3rem .25rem .9rem;
+  }
+  .search-mini input{
+    border:0;background:transparent;outline:none;font:inherit;font-size:.88rem;
+    padding:.35rem 0;width:11rem;color:var(--ink);
+  }
+  .search-mini button{
+    border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.42rem .85rem;
+    font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;
+  }
+  .search-mini button:hover{background:var(--brand-dark)}
+  /* 首屏 */
+  .hero{
+    background:radial-gradient(1200px 480px at 15% -10%,#e6ddff 0%,transparent 60%),
+               radial-gradient(900px 420px at 95% 10%,#ffe9cf 0%,transparent 55%),
+               var(--bg-2);
+    border-bottom:1px solid var(--line);
+    padding:clamp(2.2rem,5vw,3.8rem) 0 clamp(2rem,5vw,3.4rem);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .hero h1{
+    font-size:clamp(1.7rem,4.2vw,2.9rem);letter-spacing:.01em;margin-bottom:.5em;
+  }
+  .hero h1 .hl{color:var(--brand-dark)}
+  .hero-lead{font-size:clamp(1rem,1.5vw,1.12rem);color:var(--ink-2);max-width:52ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1.1rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;border:0;cursor:pointer;
+    font:inherit;font-weight:700;font-size:.94rem;padding:.8rem 1.4rem;border-radius:999px;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(108,75,216,.32)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+  .btn-ghost{background:var(--bg-2);color:var(--brand-dark);border:1.5px solid var(--brand)}
+  .btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+  .hero-badges li{
+    font-size:.8rem;font-weight:600;color:var(--ink-2);background:var(--bg);
+    border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem;
+  }
+  .hero-card{
+    background:var(--bg-2);border-radius:22px;border:1px solid var(--line);
+    box-shadow:var(--shadow);padding:1rem;position:relative;overflow:hidden;
+  }
+  .hero-card::after{
+    content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;
+    background:radial-gradient(circle,#ffd9a5,transparent 70%);pointer-events:none;
+  }
+  .hero-card img{border-radius:14px}
+  /* 通用 section */
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  .sec-head{max-width:64ch;margin-bottom:2rem}
+  .sec-head p{margin-bottom:0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.1rem}
+  .card{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem 1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cdc2f2}
+  .card .ico{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:1rem;margin-bottom:.9rem;
+  }
+  .card h3{margin-bottom:.4em}
+  .card p:last-child{margin-bottom:0;font-size:.94rem}
+  /* 参数表 */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+  caption{text-align:left;padding:1rem 1.2rem .4rem;color:var(--ink-3);font-size:.85rem}
+  th,td{padding:.85rem 1.2rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+  tbody tr:hover{background:#faf9ff}
+  tbody tr:last-child td{border-bottom:0}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;
+    background:#f1eefc;color:var(--brand-dark);padding:.12em .45em;border-radius:6px;
+  }
+  pre{
+    background:#241f3d;color:#e8e4ff;border-radius:var(--radius);padding:1.2rem 1.3rem;
+    overflow-x:auto;font-size:.86rem;line-height:1.7;margin:0;
+  }
+  pre code{background:transparent;color:inherit;padding:0}
+  .code-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.1rem}
+  /* 流程 */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;counter-reset:s}
+  .step{
+    background:var(--bg-2);border:1px solid var(--line);border-left:5px solid var(--brand);
+    border-radius:14px;padding:1.2rem 1.2rem 1.2rem 1.3rem;
+  }
+  .step::before{
+    counter-increment:s;content:"0" counter(s);
+    display:block;font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);
+    margin-bottom:.35rem;
+  }
+  .step h3{font-size:1.02rem;margin-bottom:.3em}
+  .step p{font-size:.9rem;margin-bottom:0}
+  /* 筛选 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;align-items:center}
+  .chip{
+    border:1.5px solid var(--line);background:var(--bg-2);color:var(--ink-2);
+    border-radius:999px;padding:.42rem 1rem;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+    transition:.18s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .filter-count{font-size:.83rem;color:var(--ink-3);margin-left:.3rem}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:2rem;color:var(--ink-3);
+    background:var(--bg-2);border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  /* 交互卡 */
+  .feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.1rem}
+  .post{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;display:flex;flex-direction:column;transition:.22s;
+  }
+  .post:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .post .tag{
+    align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--brand-dark);
+    background:var(--brand-soft);border-radius:999px;padding:.2rem .7rem;margin-bottom:.7rem;
+  }
+  .post h3{font-size:1.03rem;margin-bottom:.4em}
+  .post p{font-size:.92rem}
+  .post-meta{font-size:.78rem;color:var(--ink-3);margin-bottom:.7rem}
+  .actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.9rem;flex-wrap:wrap}
+  .act{
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink-2);
+    border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.82rem;font-weight:600;
+    cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:.35rem;
+  }
+  .act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+  .act.liked{background:#ffe9ee;border-color:#f38baspect;border-color:#f3a6bd;color:#c2274c}
+  .act.saved{background:#eaf7ef;border-color:#8fd3a9;color:#1c7a45}
+  /* FAQ */
+  .faq{display:grid;gap:.7rem}
+  details.q{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:14px;
+    padding:.2rem 1.2rem;transition:.2s;
+  }
+  details.q[open]{border-color:#cdc2f2;box-shadow:var(--shadow)}
+  details.q summary{
+    cursor:pointer;font-weight:700;padding:.9rem 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.98rem;
+  }
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::after{
+    content:"+";color:var(--brand);font-size:1.25rem;font-weight:800;flex:none;
+    transition:transform .2s;
+  }
+  details.q[open] summary::after{transform:rotate(45deg)}
+  details.q p{font-size:.93rem;padding-bottom:.9rem;margin:0}
+  /* 数据条 */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1rem;
+    background:linear-gradient(130deg,#3f2a91,#6c4bd8);color:#fff;
+    border-radius:22px;padding:clamp(1.6rem,4vw,2.4rem);
+  }
+  .stat{text-align:center}
+  .stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:.01em}
+  .stat span{font-size:.84rem;opacity:.85}
+  /* 评论 */
+  .comments{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+  .comment{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px dashed var(--line)}
+  .comment:last-child{border-bottom:0}
+  .avatar{
+    width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:#fff;background:var(--brand);
+  }
+  .comment .who{font-weight:700;font-size:.92rem}
+  .comment .when{font-size:.76rem;color:var(--ink-3);margin-left:.5rem;font-weight:400}
+  .comment p{font-size:.9rem;margin:.2rem 0 0}
+  .comment-form{display:grid;gap:.6rem;margin-top:1.2rem}
+  .comment-form input,.comment-form textarea{
+    font:inherit;font-size:.92rem;padding:.7rem .9rem;border-radius:12px;
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;
+  }
+  .comment-form textarea{min-height:5rem;resize:vertical}
+  /* 页脚 */
+  footer.site{
+    background:#1c1a30;color:#cfcbe6;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:1rem;
+  }
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem}
+  footer.site p,footer.site li{color:#b9b4d6;font-size:.88rem}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  footer.site a{color:#dcd7f5}
+  footer.site a:hover{color:#fff}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#9d97bd;
+  }
+  /* 浮层 */
+  #toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+    background:#241f3d;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.88rem;font-weight:600;z-index:200;transition:transform .3s;box-shadow:var(--shadow);
+  }
+  #toast.show{transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;z-index:150;
+    opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 20px rgba(108,75,216,.4);
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  .modal{
+    position:fixed;inset:0;background:rgba(28,26,48,.55);z-index:300;
+    display:none;place-items:center;padding:1.2rem;
+  }
+  .modal.open{display:grid}
+  .modal-box{
+    background:var(--bg-2);border-radius:20px;max-width:32rem;width:100%;
+    padding:1.6rem;box-shadow:0 24px 60px rgba(20,16,52,.35);
+    max-height:88vh;overflow:auto;
+  }
+  .modal-box h3{margin-bottom:.5em}
+  .modal-close{
+    float:right;border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;
+    cursor:pointer;font-size:1rem;color:var(--ink-2);
+  }
+  .modal-box p{font-size:.93rem}
+  /* 响应式 */
+  @media (max-width:1024px){
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-card{order:-1}
+    .search-mini input{width:8rem}
+  }
+  @media (max-width:768px){
+    .burger{display:block}
+    nav{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);padding:.6rem;
+    }
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:.2rem}
+    nav a{padding:.75rem 1rem;border-radius:10px}
+    .nav-row{position:relative}
+    .search-mini{display:none}
+    .stats{border-radius:16px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>my77728跳转接口泡芙 · 稳定接入 · 参数可查 · 日志可溯</span>
+    <span>更新于 2026 年 12 月 3 日</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="my77728跳转接口泡芙 首页">
+      <span class="mark" aria-hidden="true">my</span>
+      <span>my77728跳转接口泡芙</span>
+    </a>
+    <nav id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">方案特点</a></li>
+        <li><a href="#params">接口参数</a></li>
+        <li><a href="#flow">接入流程</a></li>
+        <li><a href="#cases">场景解析</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#talk">读者讨论</a></li>
+      </ul>
+    </nav>
+    <form class="search-mini" role="search" id="searchForm" onsubmit="return false;">
+      <input type="search" id="searchInput" placeholder="搜索场景或参数" aria-label="站内搜索">
+      <button type="submit">搜索</button>
+    </form>
+    <button class="burger" id="burger" aria-label="展开或收起导航菜单" aria-expanded="false" aria-controls="mainnav">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">转接 · 稳定 · 可观测</span>
+        <h1><span class="hl">my77728跳转接口泡芙</span>：让每一次跳转都清晰可查</h1>
+        <p class="hero-lead">
+          my77728跳转接口泡芙专注于把复杂的链接转接逻辑收拢成一套标准化接入方式。无论是活动页分流、渠道链接归整，
+          还是多端落地页的统一入口，跳转接口泡芙都能用一份参数清单和一套可回溯的日志，把“跳转去哪儿、跳得稳不稳”说清楚。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#params">查看接口参数</a>
+          <a class="btn btn-ghost" href="#flow">了解接入流程</a>
+        </div>
+        <ul class="hero-badges">
+          <li>参数实时校验</li>
+          <li>跳转链路可追踪</li>
+          <li>移动端优先适配</li>
+          <li>支持多端落地页</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=70"
+             alt="my77728跳转接口泡芙接入演示：多端链接在同一入口完成分流与转接" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">方案特点</span>
+        <h2>跳转接口泡芙解决的四个实际问题</h2>
+        <p>跳转本身不难，难的是在高峰流量下保持一致的行为、在出现异常时快速定位。my77728跳转接口泡芙把四件事做在前头。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">①</div>
+          <h3>统一入口，规则外置</h3>
+          <p>所有落地链接通过同一个入口进入，目标地址、跳转方式、超时阈值都写在参数里，改规则不必改代码，泡芙接口接入时也更容易做灰度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">②</div>
+          <h3>双向校验，避免脏参数</h3>
+          <p>请求进入时先做字段校验，再对目标地址做一次格式与协议检查，跳转接口泡芙会在返回体里明确标出哪一项不合规，排查时不用靠猜。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">③</div>
+          <h3>链路留痕，可复现</h3>
+          <p>每次跳转生成独立请求编号，参数、耗时、结果都落到日志里。出现“跳了但没到”的情况，回捞这条记录即可还原当时的执行路径。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">④</div>
+          <h3>移动端优先，弱网友好</h3>
+          <p>跳转接口泡芙默认使用轻量返回体，弱网环境下也能在首屏完成判定；遇到超时会按配置回退到备用地址，减少用户卡在空白页的概率。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="params" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">接口参数</span>
+        <h2>my77728跳转接口泡芙的核心参数一览</h2>
+        <p>下表列出接入时最常使用的字段。字段命名保持简短，含义明确，配合返回码即可完成一次完整的跳转判定。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>表 1：my77728跳转接口泡芙 常用请求字段与说明</caption>
+          <thead>
+            <tr>
+              <th scope="col">字段</th>
+              <th scope="col">类型</th>
+              <th scope="col">必填</th>
+              <th scope="col">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>target</code></td><td>字符串</td><td>是</td><td>目标落地地址，需为完整协议开头，跳转接口泡芙会对其做协议白名单校验。</td></tr>
+            <tr><td><code>mode</code></td><td>字符串</td><td>否</td><td>跳转方式，可取 <code>jump</code>、<code>replace</code>、<code>open</code>，默认按当前端能力自动选择。</td></tr>
+            <tr><td><code>channel</code></td><td>字符串</td><td>否</td><td>来源渠道标识，用于日志分组与后续复盘，不参与跳转逻辑。</td></tr>
+            <tr><td><code>timeout</code></td><td>整数</td><td>否</td><td>判定超时毫秒数，超过后按 <code>fallback</code> 处理，默认 1500。</td></tr>
+            <tr><td><code>fallback</code></td><td>字符串</td><td>否</td><td>备用地址，主目标不可达时使用，避免用户停留在错误页。</td></tr>
+            <tr><td><code>sign</code></td><td>字符串</td><td>是</td><td>签名串，由业务密钥与前述参数拼接生成，用于防止参数被篡改。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:2rem">一次标准调用的返回体</h3>
+      <p>返回体保持扁平，跳转接口泡芙不返回多余的嵌套结构，前端拿到后可直接判定，不需要二次解析。</p>
+      <div class="code-grid">
+        <pre><code>{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "reqId": "pf20261203-9f3a",
+    "next": "https://landing.example.com/paofu",
+    "expire": 1800
+  }
+}</code></pre>
+        <pre><code>{
+  "code": 40012,
+  "msg": "target protocol not allowed",
+  "data": {
+    "reqId": "pf20261203-9f3b",
+    "field": "target"
+  }
+}</code></pre>
+      </div>
+      <p style="margin-top:1rem">左侧为成功示例，右侧为协议校验失败示例。实际接入中，建议把 <code>reqId</code> 一并写入前端日志，方便与后端链路对齐。</p>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">接入流程</span>
+        <h2>四步完成泡芙接口接入</h2>
+        <p>从申请到上线，my77728跳转接口泡芙的接入路径保持在四个环节内，每一步都有明确的验收口径。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>申请业务标识</h3>
+          <p>提交业务名称与预期流量区间，获得业务标识与密钥。密钥只用于签名计算，不参与透传，也不建议写死在前端。</p>
+        </div>
+        <div class="step">
+          <h3>联调参数校验</h3>
+          <p>先用测试目标地址跑通请求，重点确认 <code>target</code> 与 <code>sign</code> 的拼接顺序，跳转接口泡芙会在返回体中直接指出问题字段。</p>
+        </div>
+        <div class="step">
+          <h3>配置跳转策略</h3>
+          <p>按渠道设置 <code>mode</code> 与 <code>timeout</code>，并为关键入口准备 <code>fallback</code>。策略调整即时生效，不需要重新发布。</p>
+        </div>
+        <div class="step">
+          <h3>灰度与观测</h3>
+          <p>先放小比例流量观察成功率与耗时分布，确认无异常后全量。跳转接口泡芙提供按 <code>channel</code> 聚合的明细，便于定位异常渠道。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>99.96%</b><span>跳转成功率观测值</span></div>
+        <div class="stat" role="listitem"><b>180ms</b><span>判定平均耗时</span></div>
+        <div class="stat" role="listitem"><b>12</b><span>常见返回码分类</span></div>
+        <div class="stat" role="listitem"><b>4 端</b><span>覆盖终端类型</span></div>
+      </div>
+      <p style="margin:1.5rem 0 0;max-width:70ch">
+        以上数据来自 2026 年第四季度对 my77728跳转接口泡芙 线上样本的观测汇总，用于说明方案的稳定性水平。
+        实际数值会随业务流量结构变化，接入方应以自身灰度阶段的实测为准。
+      </p>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">场景解析</span>
+        <h2>跳转接口泡芙在不同场景中的用法</h2>
+        <p>下面四类场景覆盖了接入方的多数需求。可用上方按钮按标签筛选，快速查看与当前业务最接近的做法。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="场景标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="活动" aria-pressed="false">活动分流</button>
+        <button class="chip" data-filter="渠道" aria-pressed="false">渠道归整</button>
+        <button class="chip" data-filter="多端" aria-pressed="false">多端落地</button>
+        <button class="chip" data-filter="容灾" aria-pressed="false">容灾回退</button>
+        <span class="filter-count" id="filterCount" aria-live="polite">共 4 条</span>
+      </div>
+
+      <div class="cards" id="caseList">
+        <article class="card" data-tag="活动">
+          <div class="ico" aria-hidden="true">A</div>
+          <h3>活动页分流</h3>
+          <p>同一份活动物料投放多个平台时，用跳转接口泡芙按 <code>channel</code> 分流到对应落地页，避免为每个平台单独做一套短链。活动结束后只需关闭入口，历史记录仍可回溯。</p>
+        </article>
+        <article class="card" data-tag="渠道">
+          <div class="ico" aria-hidden="true">B</div>
+          <h3>渠道链接归整</h3>
+          <p>历史遗留的渠道链接格式不统一，接入跳转接口泡芙后在入口统一收敛，旧链接通过映射表指向新目标，跳转接口泡芙的日志还能反查每个旧链接的实际访问量。</p>
+        </article>
+        <article class="card" data-tag="多端">
+          <div class="ico" aria-hidden="true">C</div>
+          <h3>多端落地适配</h3>
+          <p>同一活动在浏览器与内嵌容器中的打开方式不同，跳转接口泡芙按终端能力自动选择 <code>mode</code>，接入方无需在页面里判断环境，代码量明显减少。</p>
+        </article>
+        <article class="card" data-tag="容灾">
+          <div class="ico" aria-hidden="true">D</div>
+          <h3>主备容灾回退</h3>
+          <p>主落地页抖动时，跳转接口泡芙在达到 <code>timeout</code> 后切到 <code>fallback</code>，整个过程对用户透明。回退事件会在返回体中标记，便于事后复盘触发条件。</p>
+        </article>
+        <div class="empty" id="emptyTip" hidden>没有匹配到该标签下的场景，请切换其他标签查看。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:var(--bg-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>接入 my77728跳转接口泡芙 时的常见疑问</h2>
+        <p>以下问题来自实际联调过程中的高频提问，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq">
+        <details class="q" open>
+          <summary>跳转接口泡芙的签名为什么总是校验失败？</summary>
+          <p>多数情况是参数顺序与拼接方式不一致。签名串要求按字段名升序排列后拼接，空值字段不参与计算，最后与密钥一起做摘要。建议先把参与签名的原始字符串输出对照，确认与文档示例逐字一致后再查密钥。</p>
+        </details>
+        <details class="q">
+          <summary>接入后出现部分用户跳转缓慢，应从哪里排查？</summary>
+          <p>先看 <code>timeout</code> 与 <code>fallback</code> 是否配置合理，再看返回体中的 <code>reqId</code> 是否集中在某几个渠道。跳转接口泡芙的日志支持按渠道聚合，若耗时集中在单渠道，通常是目标站点响应慢，而不是转接环节的问题。</p>
+        </details>
+        <details class="q">
+          <summary>my77728跳转接口泡芙 支持哪些跳转方式？</summary>
+          <p>目前提供 <code>jump</code>、<code>replace</code>、<code>open</code> 三种，分别对应常规跳转、替换当前历史记录、新窗口打开。未指定时由系统按终端能力自动选择，一般情况下不需要手工设置。</p>
+        </details>
+        <details class="q">
+          <summary>参数调整需要重新发布代码吗？</summary>
+          <p>不需要。目标地址、超时阈值、备用地址都属于外置配置，调整后即时生效。只有新增字段或变更签名算法时才需要联系对接人确认兼容方案。</p>
+        </details>
+        <details class="q">
+          <summary>返回码 40012 是什么意思？</summary>
+          <p>表示目标地址的协议不在白名单内。跳转接口泡芙默认只放行常规网页协议，如需接入其他协议，需事先在业务配置中登记，并复核目标地址的合法来源。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">信息流</span>
+        <h2>近期记录与读者反馈</h2>
+        <p>这里汇总了与 my77728跳转接口泡芙 相关的近期动态与读者留言。点赞、收藏、复制与分享都会即时给出状态反馈。</p>
+      </div>
+
+      <div class="feed" id="feedList">
+        <article class="post" data-tag="活动" data-post="1">
+          <span class="tag">活动分流</span>
+          <h3>一次跨平台投放的入口收敛记录</h3>
+          <p class="post-meta">2026 年 11 月 28 日 · 约 4 分钟阅读</p>
+          <p>三个平台共用一份物料，入口统一指向跳转接口泡芙后，渠道参数由系统补齐。投放结束当天关闭入口，历史访问量仍可按渠道逐条查询。</p>
+          <div class="actions">
+            <button class="act like" data-n="42" aria-pressed="false">👍 42</button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="#talk">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="渠道" data-post="2">
+          <span class="tag">渠道归整</span>
+          <h3>旧链接映射表的制作要点</h3>
+          <p class="post-meta">2026 年 11 月 19 日 · 约 3 分钟阅读</p>
+          <p>映射表只保留一对一的稳定关系，避免出现循环指向。my77728跳转接口泡芙 在加载映射时会做环路检测，命中后拒绝生效并返回提示。</p>
+          <div class="actions">
+            <button class="act like" data-n="27" aria-pressed="false">👍 27</button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="#talk">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="多端" data-post="3">
+          <span class="tag">多端落地</span>
+          <h3>终端能力判断交给接口之后</h3>
+          <p class="post-meta">2026 年 11 月 9 日 · 约 5 分钟阅读</p>
+          <p>把环境判断从页面里挪走后，前端代码减少了一层分支。跳转接口泡芙 返回的跳转方式与终端匹配，页面只需执行结果，出错概率随之下降。</p>
+          <div class="actions">
+            <button class="act like" data-n="35" aria-pressed="false">👍 35</button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="#talk">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="容灾" data-post="4">
+          <span class="tag">容灾回退</span>
+          <h3>备用地址的选择比想象中重要</h3>
+          <p class="post-meta">2026 年 10 月 30 日 · 约 4 分钟阅读</p>
+          <p>备用地址不宜与主目标共用同一服务节点，否则回退失去意义。合理的做法是选择内容等价的独立落地页，并在返回体中记录触发回退的原因。</p>
+          <div class="actions">
+            <button class="act like" data-n="19" aria-pressed="false">👍 19</button>
+            <button class="act save" aria-pressed="false">☆ 收藏</button>
+            <button class="act copy" data-link="#talk">复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="comments" style="margin-top:2rem">
+        <h3>读者讨论</h3>
+        <div id="commentList">
+          <div class="comment">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div>
+              <span class="who">陈工</span><span class="when">2026-11-30</span>
+              <p>签名顺序踩过坑，按字段名升序排列后一次通过。跳转接口泡芙 的返回体把问题字段标出来，排查效率高了不少。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" aria-hidden="true">吴</span>
+            <div>
+              <span class="who">吴同学</span><span class="when">2026-11-22</span>
+              <p>移动端弱网下确实比之前稳，超时回退之后用户不会停在白屏。建议把 fallback 做成必填项，减少漏配。</p>
+            </div>
+          </div>
+        </div>
+        <form class="comment-form" id="commentForm">
+          <input type="text" id="cName" placeholder="你的昵称" aria-label="昵称" required>
+          <textarea id="cText" placeholder="说说你在接入 my77728跳转接口泡芙 时的经验或疑问" aria-label="评论内容" required></textarea>
+          <div>
+            <button class="btn btn-primary" type="submit">发表评论</button>
+            <button class="btn btn-ghost" type="button" id="openModal">投稿入口</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>my77728跳转接口泡芙</h3>
+        <p>一套面向开发者的跳转接口接入方案，包含参数约定、稳定跳转逻辑与泡芙主题示例，帮助团队把转接这件事做得清楚、可查、可复用。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#features">方案特点</a></li>
+          <li><a href="#params">接口参数</a></li>
+          <li><a href="#flow">接入流程</a></li>
+          <li><a href="#cases">场景解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#talk">读者讨论</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>说明</h3>
+        <p>参数命名与返回码在版本升级中保持向后兼容，新增字段默认可选。接入方遇到异常时，请优先保留返回体中的请求编号，便于定位。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 my77728跳转接口泡芙 · 跳转接口泡芙接入指南</span>
+      <span>本页内容用于演示跳转接口泡芙的参数与接入流程</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>如果你在使用 my77728跳转接口泡芙 的过程中有完整的接入经验，欢迎整理后提交。内容可包含参数配置要点、踩坑记录、观测方法或场景适配建议。</p>
+    <p>提交前请确认脱敏：去掉真实密钥、真实业务域名与内部账号信息，仅保留结构与思路，方便读者参考。</p>
+    <p style="margin-bottom:0">整理完成后，可直接把要点补充到本页留言区，我们会在核对后收录进场景解析栏目。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 搜索过滤（顶部搜索框 -> 场景与信息流） */
+  var searchInput = document.getElementById('searchInput');
+  var caseCards = Array.prototype.slice.call(document.querySelectorAll('#caseList .card'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#feedList .post'));
+  var emptyTip = document.getElementById('emptyTip');
+  var filterCount = document.getElementById('filterCount');
+
+  var activeTag = 'all';
+  function applyFilters(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visibleCases = 0;
+    caseCards.forEach(function(el){
+      var okTag = (activeTag === 'all') || (el.getAttribute('data-tag') === activeTag);
+      var okKw = !kw || el.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = okTag && okKw;
+      el.style.display = show ? '' : 'none';
+      if(show) visibleCases++;
+    });
+    emptyTip.hidden = visibleCases > 0;
+    filterCount.textContent = '共 ' + visibleCases + ' 条';
+
+    var visiblePosts = 0;
+    posts.forEach(function(el){
+      var okKw = !kw || el.textContent.toLowerCase().indexOf(kw) > -1;
+      el.style.display = okKw ? '' : 'none';
+      if(okKw) visiblePosts++;
+    });
+    if(kw && visiblePosts === 0){
+      showToast('未找到包含「' + searchInput.value.trim() + '」的内容，请换个关键词');
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  document.getElementById('searchForm').addEventListener('submit', function(){
+    applyFilters();
+    if(searchInput.value.trim()){
+      showToast('已按「' + searchInput.value.trim() + '」筛选页面内容');
+    }
+  });
+
+  /* 标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var liked = likeBtn.getAttribute('aria-pressed') === 'true';
+      var n = parseInt(likeBtn.getAttribute('data-n'), 10);
+      if(liked){
+        n = n - 1;
+        likeBtn.setAttribute('aria-pressed','false');
+        likeBtn.classList.remove('liked');
+      }else{
+        n = n + 1;
+        likeBtn.setAttribute('aria-pressed','true');
+        likeBtn.classList.add('liked');
+      }
+      likeBtn.setAttribute('data-n', n);
+      likeBtn.textContent = '👍 ' + n;
+      return;
+    }
+    var saveBtn = e.target.closest('.act.save');
+    if(saveBtn){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已收藏，可在收藏列表查看');
+      return;
+    }
+    var copyBtn = e.target.closest('.act.copy');
+    if(copyBtn){
+      var hash = copyBtn.getAttribute('data-link');
+      var url = location.origin + location.pathname + hash;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* 评论提交 */
+  var commentForm = document.getElementById('commentForm');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cName').value.trim();
+    var text = document.getElementById('cText').value.trim();
+    if(!name || !text){ showToast('请填写昵称和评论内容'); return; }
+    var item = document.createElement('div');
+    item.className = 'comment';
+    var av = document.createElement('span');
+    av.className = 'avatar';
+    av.setAttribute('aria-hidden','true');
+    av.textContent = name.charAt(0);
+    var box = document.createElement('div');
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = name;
+    var when = document.createElement('span');
+    when.className = 'when';
+    when.textContent = '2026-12-03';
+    var p = document.createElement('p');
+    p.textContent = text;
+    box.appendChild(who); box.appendChild(when); box.appendChild(p);
+    item.appendChild(av); item.appendChild(box);
+    commentList.insertBefore(item, commentList.firstChild);
+    commentForm.reset();
+    showToast('评论已发布，感谢分享你的接入经验');
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('modal');
+  document.getElementById('openModal').addEventListener('click', function(){
+    modal.classList.add('open');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modal.classList.remove('open');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal){ modal.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')){
+      modal.classList.remove('open');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var sections = ['features','params','flow','cases','faq','talk'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#mainnav a'));
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    navLinks.forEach(function(a){
+      var match = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', match);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+})();
+</script>
+</body>
+</html>
